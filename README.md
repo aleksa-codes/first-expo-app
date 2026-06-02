@@ -12,7 +12,7 @@ Built with Expo SDK 56, HeroUI Native, Uniwind, MMKV, and bun.
 
 ```bash
 bun install
-npm run start
+bun run start
 ```
 
 In the terminal that opens, press `s` (switch to dev client) then `i` (open iOS simulator).
@@ -50,9 +50,11 @@ Local data is in MMKV. A one-time migration from AsyncStorage runs on first laun
 
 ## Scripts
 
-- `npm run start` — Metro / HMR
-- `npm run ios` — `expo start --ios`
-- `npm run android` — `expo start --android`
-- `npm run web` — `expo start --web`
-- `npm run lint` — `expo lint`
-- `npm test` — `jest --watchAll=false`
+All scripts use `bun run <name>`:
+
+- `bun run start` — Metro / HMR
+- `bun run ios` — `expo start --ios`
+- `bun run android` — `expo start --android`
+- `bun run web` — `expo start --web`
+- `bun run lint` — `expo lint`
+- `bun test` — `jest --watchAll=false`

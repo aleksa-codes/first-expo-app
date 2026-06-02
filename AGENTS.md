@@ -23,7 +23,7 @@ This project uses native modules (`react-native-mmkv`, `expo-image-picker`, `exp
 ## Daily dev loop (HMR)
 
 ```bash
-npm run start
+bun run start
 ```
 
 Then in the terminal menu:
