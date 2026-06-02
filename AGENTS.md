@@ -4,12 +4,13 @@ Read the exact versioned docs at https://docs.expo.dev/versions/v56.0.0/ before 
 
 # Package manager: bun
 
-This project uses **bun** (not npm). Always use `bun install` / `bun add` / `bun run`.
+Bun is used **only as a package manager** (install deps, manage the lockfile, trust postinstall scripts). It is **not** the runtime: dev tools (Metro, Expo CLI, jest) all run on Node, and the app itself runs on Hermes on iOS/Android. `bun run <script>` is just a script runner (equivalent to `npm run`).
 
 - `bun install` — install deps
 - `bun add <pkg>` — add a dependency
 - `bun add -d <pkg>` — add a dev dependency
 - `bun run <script>` — run a script (e.g. `bun run start`)
+- `bun pm trust <pkg>` — run a postinstall script for a package
 - Lockfile is `bun.lock` (NOT `package-lock.json`)
 
 Do **not** run `npm install` or `npm i` — it would regenerate `package-lock.json` and conflict with `bun.lock`. If you accidentally do, delete `package-lock.json` and re-run `bun install`.
