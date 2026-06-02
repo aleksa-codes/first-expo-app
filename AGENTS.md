@@ -1,3 +1,60 @@
 # Expo HAS CHANGED
 
 Read the exact versioned docs at https://docs.expo.dev/versions/v56.0.0/ before writing any code.
+
+# Package manager: bun
+
+This project uses **bun** (not npm). Always use `bun install` / `bun add` / `bun run`.
+
+- `bun install` — install deps
+- `bun add <pkg>` — add a dependency
+- `bun add -d <pkg>` — add a dev dependency
+- `bun run <script>` — run a script (e.g. `bun run start`)
+- Lockfile is `bun.lock` (NOT `package-lock.json`)
+
+Do **not** run `npm install` or `npm i` — it would regenerate `package-lock.json` and conflict with `bun.lock`. If you accidentally do, delete `package-lock.json` and re-run `bun install`.
+
+Some packages have postinstall scripts blocked by default. If something seems broken after install, run `bun pm untrusted` to see what's blocked, then `bun pm trust <pkg>` for the ones you trust (e.g. `unrs-resolver`).
+
+# Dev client (not Expo Go)
+
+This project uses native modules (`react-native-mmkv`, `expo-image-picker`, `expo-file-system`), so it runs in a **dev client**, not Expo Go.
+
+## Daily dev loop (HMR)
+
+```bash
+npm run start
+```
+
+Then in the terminal menu:
+- `s` → switch to **dev client** (NOT Expo Go — Expo Go does not have the native modules)
+- `i` → open iOS simulator
+
+## Adding a new native module
+
+Only needed when you install a package that has native code (e.g. `expo-camera`, `react-native-mmkv`).
+
+```bash
+LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 npx expo run:ios
+```
+
+Fresh build takes 10-15 min on first run. Don't abort it.
+
+## Why the `LANG=` prefix
+
+`locale` returns `LANG=""` in this shell. CocoaPods crashes without a UTF-8 locale. To make it permanent:
+
+```bash
+echo 'export LANG=en_US.UTF-8' >> ~/.zshrc
+echo 'export LC_ALL=en_US.UTF-8' >> ~/.zshrc
+source ~/.zshrc
+```
+
+## MMKV API gotcha
+
+MMKV v4 uses `createMMKV({ id })` not `new MMKV()`.
+
+```ts
+import { createMMKV } from 'react-native-mmkv';
+const storage = createMMKV({ id: 'app-data' });
+```

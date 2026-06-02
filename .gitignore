@@ -9,6 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+# npm (we use bun)
+package-lock.json
+
 # Native
 .kotlin/
 *.orig.*
