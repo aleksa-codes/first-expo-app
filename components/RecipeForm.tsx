@@ -2,9 +2,10 @@ import { Recipe, createEmptyRecipe, createId } from '@/hooks/useRecipes';
 import * as ImagePicker from 'expo-image-picker';
 import { Directory, File, Paths } from 'expo-file-system';
 import { Button, Typography } from 'heroui-native';
-import { Camera, Image as ImageIcon, Plus, Trash2, Utensils, X } from 'lucide-react-native';
+import { Camera, Image as ImageIcon, Plus, Trash2, X } from 'lucide-react-native';
+import { Image } from 'expo-image';
 import * as React from 'react';
-import { Image, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, TextInput, View } from 'react-native';
 
 type Props = {
   initial: Recipe;
@@ -304,10 +305,14 @@ export function RecipeForm({ initial, onSubmit, onCancel, submitLabel }: Props) 
               <Image
                 source={{ uri: recipe.imageUri }}
                 style={{ width: '100%', height: '100%' }}
-                resizeMode="cover"
+                contentFit="cover"
               />
             ) : (
-              <Utensils color="#94a3b8" size={64} strokeWidth={1.5} />
+              <Image
+                source={require("../assets/images/utensils.png")}
+                style={{ width: 112, height: 112 }}
+                contentFit="contain"
+              />
             )}
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>

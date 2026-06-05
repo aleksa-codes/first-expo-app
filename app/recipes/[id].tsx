@@ -9,8 +9,9 @@ import {
   Typography,
 } from 'heroui-native';
 import { Clock, Heart, Pencil, Trash2, Users, Utensils } from 'lucide-react-native';
+import { Image } from 'expo-image';
 import * as React from 'react';
-import { Image, Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 function MetaItem({ icon, label }: { icon: React.ReactNode; label: string }) {
@@ -154,10 +155,14 @@ export default function RecipeDetailScreen() {
             <Image
               source={{ uri: recipe.imageUri }}
               style={{ width: '100%', height: '100%' }}
-              resizeMode="cover"
+              contentFit="cover"
             />
           ) : (
-            <Utensils color="#94a3b8" size={80} strokeWidth={1.5} />
+            <Image
+              source={require("../../assets/images/utensils.png")}
+              style={{ width: 140, height: 140 }}
+              contentFit="contain"
+            />
           )}
         </View>
 

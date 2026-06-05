@@ -3,13 +3,11 @@ import { useRouter } from 'expo-router';
 import { Alert, Button, Card, Checkbox, Dialog, Tabs, Typography } from 'heroui-native';
 import {
   CheckCircle2,
-  ListTodo,
   Pencil,
   Plus,
-  TreePine,
   Trash2,
-  Utensils,
 } from 'lucide-react-native';
+import { Image } from 'expo-image';
 import * as React from 'react';
 import {
   FlatList,
@@ -94,14 +92,18 @@ export default function TodoScreen() {
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <View
                 style={{
-                  width: 56,
-                  height: 56,
+                  width: 64,
+                  height: 64,
                   alignItems: 'center',
                   justifyContent: 'center',
-                  borderRadius: 14,
+                  borderRadius: 16,
                   backgroundColor: '#2563eb',
                 }}>
-                <ListTodo color={ICON_COLORS.primaryForeground} size={28} />
+                <Image
+                  source={require("../assets/images/todo.png")}
+                  style={{ width: 52, height: 52 }}
+                  contentFit="contain"
+                />
               </View>
               <View style={{ flex: 1 }}>
                 <Typography
@@ -131,7 +133,11 @@ export default function TodoScreen() {
                   borderRadius: 28,
                   backgroundColor: pressed ? '#dcfce7' : '#f0fdf4',
                 })}>
-                <TreePine color={ICON_COLORS.forest} size={24} />
+                <Image
+                  source={require("../assets/images/tree-4.png")}
+                  style={{ width: 36, height: 36 }}
+                  contentFit="contain"
+                />
               </Pressable>
               <Pressable
                 accessibilityRole="button"
@@ -146,7 +152,11 @@ export default function TodoScreen() {
                   borderRadius: 28,
                   backgroundColor: pressed ? '#fef3c7' : '#fffbeb',
                 })}>
-                <Utensils color="#b45309" size={22} />
+                <Image
+                  source={require("../assets/images/utensils.png")}
+                  style={{ width: 36, height: 36 }}
+                  contentFit="contain"
+                />
               </Pressable>
             </View>
 

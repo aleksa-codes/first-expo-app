@@ -3,10 +3,10 @@ import { useRecipes } from '@/contexts/RecipesContext';
 import { useRouter } from 'expo-router';
 import { Button, Card, CloseButton, Surface, Tabs, Typography } from 'heroui-native';
 import { Clock, Heart, Plus, Search, Utensils } from 'lucide-react-native';
+import { Image } from 'expo-image';
 import * as React from 'react';
 import {
   FlatList,
-  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -61,10 +61,14 @@ function RecipeCard({
               <Image
                 source={{ uri: recipe.imageUri }}
                 style={{ width: 112, height: 112 }}
-                resizeMode="cover"
+                contentFit="cover"
               />
             ) : (
-              <Utensils color="#94a3b8" size={40} strokeWidth={1.5} />
+              <Image
+                source={require("../../assets/images/utensils.png")}
+                style={{ width: 72, height: 72 }}
+                contentFit="contain"
+              />
             )}
           </View>
           <View
@@ -138,7 +142,11 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-        <Utensils color="#16a34a" size={28} />
+        <Image
+          source={require("../../assets/images/utensils.png")}
+          style={{ width: 48, height: 48 }}
+          contentFit="contain"
+        />
       </View>
       <Typography className="text-center font-semibold">No recipes yet</Typography>
       <Typography.Paragraph color="muted" type="body-sm" className="text-center">
