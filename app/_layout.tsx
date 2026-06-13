@@ -3,7 +3,7 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { HeroUINativeProvider, type HeroUINativeConfig } from 'heroui-native';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import '../global.css';
@@ -11,7 +11,6 @@ import '../global.css';
 import { useColorScheme } from '@/components/useColorScheme';
 import { RecipesProvider } from '@/contexts/RecipesContext';
 import { NAV_THEME } from '@/lib/theme';
-import { migrateFromAsyncStorage } from '@/lib/storage';
 import { StatusBar } from 'expo-status-bar';
 
 export {
@@ -37,7 +36,6 @@ export default function RootLayout() {
   const [loaded, error] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
   });
-  const [migrated, setMigrated] = useState(false);
 
   // Expo Router uses Error Boundaries to catch errors in the navigation tree.
   useEffect(() => {
@@ -45,16 +43,12 @@ export default function RootLayout() {
   }, [error]);
 
   useEffect(() => {
-    migrateFromAsyncStorage().finally(() => setMigrated(true));
-  }, []);
-
-  useEffect(() => {
-    if (loaded && migrated) {
+    if (loaded) {
       SplashScreen.hideAsync();
     }
-  }, [loaded, migrated]);
+  }, [loaded]);
 
-  if (!loaded || !migrated) {
+  if (!loaded) {
     return null;
   }
 

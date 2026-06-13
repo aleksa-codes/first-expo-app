@@ -46,7 +46,7 @@ The `ios/` and `android/` folders are gitignored. Run `npx expo prebuild` to reg
 
 ## Storage
 
-Local data is in MMKV. A one-time migration from AsyncStorage runs on first launch, so existing todos and recipes from the earlier version carry over. Recipe images are stored on-device under `documentDirectory/recipes/`.
+Local data is in MMKV. Recipe images are stored on-device under `documentDirectory/recipes/`.
 
 ## Scripts
 

@@ -51,7 +51,21 @@ echo 'export LC_ALL=en_US.UTF-8' >> ~/.zshrc
 source ~/.zshrc
 ```
 
-## MMKV API gotcha
+## Updating dependencies
+
+Expo SDK locks native module versions to specific releases. Running `bun update -i` and selecting all updates will break the build.
+
+**Safe approach:**
+- Use `npx expo install <package>` for any expo/* or react-native module — it picks the correct version for SDK 56
+- `bun update -i` is safe for non-native packages: `lucide-react-native`, `tailwind-merge`, `tailwind-variants`, `uniwind`, `heroui-native`, `eslint`, `tailwindcss`, `react-test-renderer`, `@testing-library/*`, `@types/react`, `typescript`
+
+**Pinned packages (do NOT update via bun — use `npx expo install`):**
+- `react`, `react-dom`, `react-native` — locked to RN 0.85.3
+- `react-native-reanimated`, `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-screens`, `react-native-svg`, `react-native-worklets` — locked to SDK 56 compatible versions
+- All `expo-*` packages — managed by `npx expo install`
+- `jest`, `@types/jest` — locked to SDK 56 compatible versions
+
+# MMKV API gotcha
 
 MMKV v4 uses `createMMKV({ id })` not `new MMKV()`.
 
