@@ -1,4 +1,4 @@
-# First Expo Todo
+# First Expo App
 
 My first React Native / Expo app. A small personal hub with three things:
 
