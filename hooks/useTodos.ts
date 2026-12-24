@@ -85,11 +85,14 @@ export function useTodos() {
   const [storageError, setStorageError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    try {
-      storage.set(STORAGE_KEY, JSON.stringify(todos));
-    } catch {
-      setStorageError('Could not save todos.');
-    }
+    queueMicrotask(() => {
+      try {
+        storage.set(STORAGE_KEY, JSON.stringify(todos));
+        setStorageError(null);
+      } catch {
+        setStorageError('Could not save todos.');
+      }
+    });
   }, [todos]);
 
   const addTodo = React.useCallback((title: string) => {

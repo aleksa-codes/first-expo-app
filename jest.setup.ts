@@ -4,10 +4,14 @@ import * as matchers from '@testing-library/react-native/matchers';
 expect.extend(matchers as unknown as Parameters<typeof expect.extend>[0]);
 
 jest.mock('react-native-reanimated', () => ({
-  ...require('react-native-reanimated/mock'),
+  ...jest.requireActual<Record<string, unknown>>(
+    'react-native-reanimated/mock',
+  ),
   useReducedMotion: jest.fn(() => false),
 }));
-jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'));
+jest.mock('react-native-worklets', () =>
+  jest.requireActual('react-native-worklets/src/mock'),
+);
 
 jest.mock('react-native-mmkv', () => {
   const stores: Record<string, Record<string, string | number | boolean>> = {};

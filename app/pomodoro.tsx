@@ -136,8 +136,6 @@ export default function PomodoroScreen() {
   const totalPlannedFocusSeconds = activePlan
     ? activePlan.sessions * activePlan.focusMinutes * 60
     : 1;
-  const currentFocusProgress =
-    currentPhase === "focus" ? (totalDuration - remaining) / totalDuration : 0;
   const cumulativeProgress = Math.min(
     (completedFocusSeconds +
       (currentPhase === "focus" ? totalDuration - remaining : 0)) /

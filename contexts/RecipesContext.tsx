@@ -33,11 +33,14 @@ export function RecipesProvider({ children }: { children: React.ReactNode }) {
   const [storageError, setStorageError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    try {
-      storage.set(STORAGE_KEY, JSON.stringify(recipes));
-    } catch {
-      setStorageError('Could not save recipes.');
-    }
+    queueMicrotask(() => {
+      try {
+        storage.set(STORAGE_KEY, JSON.stringify(recipes));
+        setStorageError(null);
+      } catch {
+        setStorageError('Could not save recipes.');
+      }
+    });
   }, [recipes]);
 
   const addRecipe = React.useCallback((recipe: Recipe) => {

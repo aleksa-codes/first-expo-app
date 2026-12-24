@@ -4,7 +4,7 @@ import { HeroUINativeProvider } from 'heroui-native';
 
 import TodoScreen from '@/app/index';
 
-function renderTodoScreen() {
+async function renderTodoScreen() {
   return render(
     <HeroUINativeProvider>
       <TodoScreen />
@@ -18,25 +18,25 @@ describe('TodoScreen', () => {
   });
 
   it('creates, toggles, filters, and deletes a todo', async () => {
-    renderTodoScreen();
+    await renderTodoScreen();
 
     await waitFor(() => expect(screen.getByText('No todos yet.')).toBeOnTheScreen());
 
-    fireEvent.changeText(screen.getByTestId('new-todo-input'), 'Buy coffee');
-    fireEvent.press(screen.getByTestId('add-todo-button'));
+    await fireEvent.changeText(screen.getByTestId('new-todo-input'), 'Buy coffee');
+    await fireEvent.press(screen.getByTestId('add-todo-button'));
 
     const title = await screen.findByText('Buy coffee');
     expect(title).toBeOnTheScreen();
 
-    fireEvent.press(screen.getByLabelText('Mark Buy coffee complete'));
-    fireEvent.press(screen.getByTestId('filter-completed'));
+    await fireEvent.press(screen.getByLabelText('Mark Buy coffee complete'));
+    await fireEvent.press(screen.getByTestId('filter-completed'));
     expect(screen.getByText('Buy coffee')).toBeOnTheScreen();
 
-    fireEvent.press(screen.getByLabelText('Delete Buy coffee'));
+    await fireEvent.press(screen.getByLabelText('Delete Buy coffee'));
     await waitFor(() => expect(screen.queryByText('Buy coffee')).toBeNull());
   });
 
-  it('hydrates saved todos from local storage', () => {
+  it('hydrates saved todos from local storage', async () => {
     createMMKV({ id: 'app-data' }).set(
       'todos:v1',
       JSON.stringify([
@@ -50,7 +50,7 @@ describe('TodoScreen', () => {
       ]),
     );
 
-    renderTodoScreen();
+    await renderTodoScreen();
 
     expect(screen.getByText('Persisted task')).toBeOnTheScreen();
   });

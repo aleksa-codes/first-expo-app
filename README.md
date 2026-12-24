@@ -57,6 +57,7 @@ All scripts are invoked via `bun run <name>` (bun's script runner — equivalent
 - `bun run android` — `expo start --android` (runs on Node)
 - `bun run web` — `expo start --web` (runs on Node)
 - `bun run lint` — `expo lint` (runs on Node)
+- `bun run lint:fix` — autofix lint issues with `expo lint --fix`
 - `bun test` — `jest --watchAll=false` (runs on Node)
 
 Bun is **not** the runtime here — the dev tools (Metro, jest, Expo CLI) all run on Node, and the app itself runs on Hermes (the iOS/Android native JS engine). Bun is only used to install and manage dependencies.
